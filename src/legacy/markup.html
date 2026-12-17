@@ -1,0 +1,115 @@
+<header class="top"><div class="logo"><i>▦</i><span class="lt">Point Table</span></div>
+<span id="curName"></span><div class="seg" role="tablist"><button role="tab" id="vHome" aria-selected="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button><button role="tab" id="vDash" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></button><button role="tab" id="vEdit" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>Poster editor</span></button></div><button class="btn p" id="vSave" type="button">Save tournament</button></header>
+<section id="home"><div class="hero"><div class="hmain1"><span class="eyebrow">Esports tournament toolkit</span><h1>Run your standings. Export poster-ready tables.</h1><p>Create a tournament, add teams and scores, then download a polished point table for your community.</p><div class="qrow"><input type="text" id="hName" class="qn" placeholder="Tournament name" maxlength="60" autocomplete="off" aria-label="Tournament name"><button class="btn p" id="hCreate" type="button">Create tournament</button></div></div>
+<div class="hstats"><div><b id="sTour">0</b><span>Tournaments</span></div><div><b id="sTeams">0</b><span>Teams</span></div><div><b id="pubCount">0</b><span>Published</span></div></div></div>
+<div class="hcols"><div class="hs hmain"><div class="hhead"><h2>Saved tournaments</h2><input type="search" id="hSearch" placeholder="Search tournaments" aria-label="Search tournaments" autocomplete="off"></div><div id="hList" class="tgrid"></div></div>
+<aside class="hside"><div class="hs" id="pubS" style="display:none"><h2>Published standings</h2><div id="pList" class="tgrid"></div></div>
+<div class="hs how"><h2>How it works</h2><ol><li><b>Create</b><span>Name your tournament and add teams.</span></li><li><b>Score</b><span>Enter matches, kills and placements.</span></li><li><b>Export</b><span>Pick a theme and download the poster.</span></li></ol></div></aside></div></section>
+<div id="toast" role="status"></div>
+<section id="quick"><div class="panel">
+<div><label for="qName" style="margin-top:0">1. Tournament name</label><input type="text" id="qName" class="qn" placeholder="e.g. Weekend Scrims Week 3" autocomplete="off"></div>
+<div><label for="qTeam" style="margin-top:0">2. Add teams (type a name, press Enter)</label><div class="qrow"><input type="text" id="qTeam" placeholder="Team name" autocomplete="off" maxlength="40"><button class="btn p" id="qAdd" type="button">Add team</button></div></div>
+<div class="chips" id="qChips"></div></div></section>
+<main id="dash" aria-live="polite"></main>
+<div class="app">
+<div class="ctrl">
+  <div class="panel"><h2>Text</h2>
+    <label>Theme</label><select id="theme"><option value="classic">Classic</option><option value="summer">Summer series</option><option value="clean">Clean white</option><option value="war">Weekend war (fire)</option><option value="tnr">BLUE RESULT</option><option value="neon">Neon night (purple)</option><option value="gold">Black gold (luxe)</option><option value="ice">Ice blue (frost)</option><option value="slot">Slot list (purple)</option><option value="custom">★ Custom (theme builder)</option><option value="pm">PMGC (pink &amp; orange)</option><option value="gf">Grand Finals (purple &amp; gold)</option><option value="slot2">Slot list 2 (green &amp; yellow)</option></select><div class="hint">Slot list themes show only slot numbers and team names, in the order you enter them. No points, no sorting.</div>
+    <label>Brand / organizer</label><input type="text" id="brand">
+    <label>Event name (PMGC: use "Left part / Right part")</label><input type="text" id="title">
+    <label>Big heading</label><input type="text" id="heading">
+    <label>Sub heading (Summer, Clean, Weekend war, Grand Finals, Slot list date)</label><input type="text" id="sub">
+    <label>Footer note / credit (optional)</label><input type="text" id="foot">
+    <label>Footer right / top-right text (Summer, Clean, Weekend war)</label><input type="text" id="foot2">
+    <div id="slotStartWrap"><label>First slot number (Slot list themes)</label><input type="number" id="slotStart" min="0" max="999" step="1"><div class="hint">Slots count up from this number. Example: 3 shows 03, 04, 05 and so on.</div></div>
+    <label>Info strip: left, middle, right (Slot list 2)</label>
+    <input type="text" id="info1" placeholder="Time - 03:00 PM BST"><input type="text" id="info2" placeholder="Date 5th Apr 2026" style="margin-top:6px"><input type="text" id="info3" placeholder="Back to back 3 matches" style="margin-top:6px">
+    <label>Bottom banner (Slot list 2, PMGC)</label><input type="text" id="banner" placeholder="Top 6 will qualify">
+    <label>#1 team player names, separated by commas (PMGC)</label><input type="text" id="players" placeholder="Favian, chpz, Cyxae, NolBu">
+    <label>Smash point tag (PMGC)</label><input type="text" id="smash" placeholder="Smash point:135">
+    <label>Logo (optional)</label><input type="file" id="logo" accept="image/*"><button class="btn full" id="logoX" type="button">Use default PUBG logo</button>
+    <label>Second logo, top-right (Grand Finals, PMGC)</label><input type="file" id="logo2" accept="image/*"><button class="btn full" id="logo2X" type="button">Remove second logo</button>
+    <label>#1 team players photo (Grand Finals, PMGC)</label><input type="file" id="heroPh" accept="image/*"><button class="btn full" id="heroX" type="button">Remove players photo</button>
+    <div class="hint">Use a cut-out PNG of the players for the best look. It shows in the #1 team panel and follows whichever team is first in the table.</div>
+    <div class="grid2"><div><label>Font</label>
+      <select id="font"><option>Bebas Neue</option><option>Anton</option><option>Oswald</option><option>Teko</option></select></div>
+      <div><label>Empty rows to show</label><input type="number" id="slots" min="0" max="30"></div></div>
+  </div>
+  <div class="panel"><h2>Colors</h2>
+    <div class="colors">
+      <div><label>Header</label><input type="color" id="c_head"></div>
+      <div><label>Total column</label><input type="color" id="c_tot"></div>
+      <div><label>Background</label><input type="color" id="c_bg"></div>
+      <div><label>Rows</label><input type="color" id="c_row"></div>
+      <div><label>Rank box</label><input type="color" id="c_rank"></div>
+      <div><label>Text</label><input type="color" id="c_txt"></div>
+    </div>
+  </div>
+  <div class="panel"><h2>Columns</h2>
+    <div class="chk">
+      <label><input type="checkbox" id="s_mp"> MP</label>
+      <label><input type="checkbox" id="s_win"> Win</label>
+      <label><input type="checkbox" id="s_place"> Place</label>
+      <label><input type="checkbox" id="s_kills"> Kills</label>
+      <label><input type="checkbox" id="sort"> Auto-sort</label>
+    </div>
+    <div class="hint">Total = Place + Kills × points per kill. Ties follow the tiebreaker setting.</div>
+  </div>
+  <div class="panel"><h2>Scoring &amp; highlight</h2>
+    <div class="grid2"><div><label>Points per kill</label><input type="number" id="kmult" min="0" step="0.5"></div>
+    <div><label>Highlight top teams</label><input type="number" id="hlN" min="0" max="30"></div></div>
+    <label>Highlight color</label><input type="color" id="hlC">
+    <div class="hint">Highlight shows in the Classic, Clean, Weekend war and Blue Result themes. Set to 0 to turn it off.</div>
+  </div>
+  <div class="panel"><h2>Matches &amp; tiebreaker</h2>
+    <div class="grid2"><div><label>Number of matches (0 = type totals by hand)</label><input type="number" id="matches" min="0" max="12"></div>
+    <div><label>Tiebreaker</label><select id="tb"><option value="kills">Kills, then wins</option><option value="wins">Wins, then kills</option><option value="place">Placement pts, then kills</option></select></div></div>
+    <label>Placement points by rank (1st, 2nd, 3rd...)</label><input type="text" id="ptab">
+    <div class="hint">Rank 1 gets the first number, rank 2 the second, and so on. Ranks past the list get 0. With matches on, MP, Win, Place and Kills are worked out from the results below.</div>
+    <div id="mpanel" style="display:none"><label>Enter results for</label><select id="mpick"></select><div id="mrows" style="margin-top:8px"></div></div>
+  </div>
+  <div class="panel"><h2>Teams</h2>
+    <div class="trow thead"><span>Team</span><span>MP</span><span>Win</span><span>Place</span><span>Kills</span><span>Logo</span><span></span></div>
+    <div id="teams"></div>
+    <div class="grid2" style="margin-top:8px"><button class="btn" id="add">Add team</button><button class="btn" id="reset">Reset sample</button></div>
+    <details style="margin-top:10px"><summary>Paste a list of teams</summary>
+      <textarea id="bulk" rows="5" aria-label="Teams to add" placeholder="One team per line&#10;Or: name, MP, Win, Place, Kills"></textarea>
+      <button class="btn full" id="bulkAdd">Add these teams</button></details>
+    <details open style="margin-top:8px"><summary>Auto slot list entry</summary>
+      <textarea id="slotTxt" rows="5" aria-label="Slot list" placeholder="Paste your slot list here&#10;01 Inferno Reapers&#10;02 MR Esports&#10;...or upload a screenshot / .txt / .csv below"></textarea>
+      <input type="file" id="slotFile" accept="image/*,.txt,.csv,text/plain" aria-label="Upload slot list" style="margin-top:6px;width:100%">
+      <div class="chk"><label><input type="checkbox" id="slotRep" checked> Replace current teams</label></div>
+      <button class="btn full" id="slotBtn" type="button">Auto fill teams</button>
+      <div id="slotMsg" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;opacity:.85"></div></details>
+    <div class="grid2" style="margin-top:8px"><button class="btn" id="clrPts">Clear points</button><button class="btn" id="clrAll">Remove all teams</button></div>
+    <div class="chk"><label><input type="checkbox" id="teamDef"> Use PUBG Mobile logo for teams without a logo</label></div>
+    <button class="btn full" id="clrLg" type="button">Remove all team logos</button>
+  </div>
+<div class="panel"><h2>Saved tournaments</h2>
+    <select id="tsel" aria-label="Saved tournaments"></select>
+    <div class="grid2" style="margin-top:8px"><button class="btn" id="tLoad" type="button">Open</button><button class="btn" id="tDel" type="button">Delete</button></div>
+    <label>Save current table as</label><input type="text" id="tname" placeholder="e.g. Week 3 finals">
+    <button class="btn full" id="tSave" type="button">Save tournament</button>
+    <div class="hint" id="tmsg" role="status">Opening a tournament replaces what is on screen, so save first.</div>
+  </div>
+<div class="panel"><h2>Backup &amp; export</h2>
+    <div class="grid2"><button class="btn" id="expJson">Save backup</button><button class="btn" id="impBtn">Load backup</button></div>
+    <input type="file" id="impFile" accept=".json,application/json" hidden>
+    <button class="btn full" id="expCsv">Export table (CSV)</button>
+    <div class="hint">A backup holds teams, texts, colors and logo. Load it any time to restore.</div>
+  </div>
+</div>
+<div class="stage">
+  <div class="view" id="view"><div id="poster"></div></div>
+  <div style="margin-top:10px"><label for="size" style="margin-top:0">Export size</label>
+<select id="size">
+ <option value="auto">Auto (fits the table)</option>
+ <option value="1080x1350">Instagram / Facebook post · 4:5 · 1080×1350</option>
+ <option value="1080x1080">Square post · 1:1 · 1080×1080</option>
+ <option value="1080x1920">Story / Reels / TikTok / WhatsApp status · 9:16 · 1080×1920</option>
+ <option value="1920x1080">Landscape · YouTube / X / Facebook · 16:9 · 1920×1080</option>
+</select><div class="hint" id="sizeInfo"></div></div>
+<div style="display:flex;gap:8px;margin-top:10px"><select id="scale" aria-label="Image quality" style="width:auto"><option value="1">Normal</option><option value="2">HD</option><option value="3">Ultra HD</option></select><button class="btn p" id="dl" style="flex:1">Download PNG</button><button class="btn" id="cp" type="button">Copy image</button></div>
+  <div class="hint" id="msg"></div>
+</div>
+</div>

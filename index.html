@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Point Table Pro · Tournament Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pixelify+Sans:wght@500;700&family=Bebas+Neue&family=Oswald:wght@500;700&family=Teko:wght@500;700&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+#splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#101013;color:#fff;font:700 18px system-ui}
+#splash div{display:grid;justify-items:center;gap:16px}
+#splash i{width:44px;height:44px;border-radius:12px;background:#d6102a;display:grid;place-items:center;font-style:normal;font-size:22px}
+#splash u{width:22px;height:22px;border:3px solid #ffffff33;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+body[data-auth=pending] #root,body[data-auth=gate] #root{visibility:hidden}
+</style>
+</head>
+<body data-auth="pending">
+<div id="splash"><div><i>▦</i>Point Table<u></u></div></div>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
